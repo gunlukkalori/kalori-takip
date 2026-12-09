@@ -1,0 +1,100 @@
+KALORI TAKIP - UYGULAMA PAKETI
+==============================
+
+Bu klasör, telefonuna ana ekran uygulaması olarak kurabileceğin bir web uygulamasıdır (PWA).
+İçindekiler:
+  index.html            Uygulamanın kendisi
+  manifest.webmanifest  Uygulama adı, ikonu, tam ekran ayarı
+  sw.js                 İnternetsiz açılmayı sağlar
+  icons/                Uygulama ikonları
+
+Uygulamayı kullanmak için bir sunucu veya API kodu yazman gerekmez. Yalnızca bu klasörü
+ücretsiz bir barındırma servisine yüklersin; o sana https:// ile başlayan bir adres verir.
+(Kamera, "Ana ekrana ekle" ve çevrimdışı çalışma yalnızca https adreslerinde çalışır;
+dosyayı doğrudan telefonda açarsan bu özellikler eksik kalır.)
+
+
+1) ÜCRETSİZ YAYINLAMA - GITHUB PAGES (önerilen)
+-----------------------------------------------
+ 1. github.com'da ücretsiz hesap aç ve giriş yap.
+ 2. Sağ üstte "+" > "New repository". Ad: kalori (istediğini yazabilirsin).
+    "Public" seçili olsun (ücretsiz hesapta Pages için gerekir). "Create repository".
+ 3. Açılan sayfada "uploading an existing file" bağlantısına tıkla.
+ 4. Bu klasörün İÇİNDEKİ dosyaları sürükle: index.html, manifest.webmanifest, sw.js
+    ve icons klasörü. (Zip'in kendisini değil, açılmış dosyaları yükle.)
+ 5. Aşağıda "Commit changes" düğmesine bas.
+ 6. Üstte "Settings" > soldan "Pages". "Branch" olarak "main" ve "/ (root)" seç, "Save".
+ 7. 1-2 dakika sonra aynı sayfada adresin görünür:
+        https://KULLANICIADIN.github.io/kalori/
+    Telefonunda bu adresi aç.
+
+Güvenlik notu: Dosyalarda API anahtarı yoktur; anahtarını sen uygulamanın Profil sayfasına
+yazarsın ve yalnızca kendi cihazında saklanır. Depoyu herkese açık yapmak bu yüzden güvenlidir.
+
+Alternatif: Netlify Drop (app.netlify.com/drop) sayfasına klasörü sürükleyip bırakabilirsin.
+Kalıcı olması için bir Netlify hesabıyla yüklemeni öneririm.
+
+
+2) TELEFONA KURMA
+-----------------
+ Android (Chrome): adresi aç > Profil sayfasındaki "Ana ekrana ekle" düğmesine bas
+                   (veya Chrome menüsü ⋮ > "Uygulamayı yükle").
+ iPhone (Safari):  adresi Safari'de aç > Paylaş düğmesi > "Ana Ekrana Ekle".
+                   Önemli: iPhone'da Safari ile ana ekran uygulaması VERİYİ AYRI saklar.
+                   Önce uygulamayı ana ekrana ekle, sonra oradan kullanmaya başla.
+
+Uygulama tam ekran açılır, internet olmadan da açılır. Yalnızca fotoğraf analizi internet ister.
+
+
+3) FOTOĞRAF ANALİZİ
+-------------------
+ Profil > "Fotoğraf analizi" bölümünden motor seçersin:
+  - Puter (anahtarsız): hesap/anahtar gerekmez; ilk kullanımda Puter girişi istenebilir.
+  - Gemini: aistudio.google.com/apikey adresinden ücretsiz anahtar alıp bir kez girersin.
+ Fotoğraf, seçtiğin servise gönderilir. Anahtar yoksa elle ekleme ve diğer her şey çalışır.
+
+
+4) VERİLERİN ÖNEMİ
+------------------
+ Tüm kayıtlar telefonundaki tarayıcı/uygulama deposunda durur; bir sunucuda yedeği yoktur.
+  - Telefon değiştirirsen, tarayıcı verisini temizlersen veya adresi (kullanıcı adını,
+    depo adını) değiştirirsen kayıtlar kaybolur.
+  - Profil > "Verilerim ve yedek" > "Yedek al" ile .json dosyası indir; "Yedeği yükle" ile geri getir.
+  - Düzenli yedek almanı öneririm (ör. haftada bir).
+
+
+5) GÜNCELLEME
+-------------
+ Dosyaları değiştirip yeniden yüklediğinde telefonların eski sürümü önbellekten açabilir.
+ Bunu önlemek için sw.js dosyasının ilk satırlarındaki
+        var CACHE = 'kalori-takip-v1';
+ satırında v1'i v2, v3... diye artır. Uygulama bir sonraki açılışta yeni sürüme geçer.
+
+
+6) NOTLAR
+---------
+ - Besin ve egzersiz değerleri yaklaşık ortalamalardır, fotoğraf tahminleri yapay zekâ
+   çıktısıdır; tıbbi tavsiye değildir.
+ - 18 yaş altı, hamilelik, emzirme veya yeme bozukluğu geçmişi varsa kalori hedeflerini
+   bir uzmanla belirle.
+
+----------------------------------------------------------------
+YENİ: İLK AÇILIŞ KAYDI VE ÇİFT MODU (sürüm 2)
+----------------------------------------------------------------
+- Uygulama ilk açıldığında 4 adımlı kayıt ekranı çıkar:
+    1) Üstte erkek, altta kadın görseli; hangisine dokunursan o seçilir
+    2) Ad, soyad, doğum tarihi (çiftte iki kişi aynı ekranda)
+    3) Boy, kilo, haftalık spor süresi, günlük ortalama adım (çiftte önce erkek, sonra kadın)
+    4) Hedef kilo ve süre (hafta). Süre çok uzunsa daha kısa sürede ulaşabileceğin,
+       sağlıksız derecede kısaysa uyarı ve doğru süre önerisi gösterilir.
+- Çift modunda ekranın üstünde kişi seçici çıkar; her kişinin kilosu, yemek ve aktivite
+  kayıtları ayrıdır. Ana sayfada "Birlikte bugün" kartı ikisini yan yana gösterir.
+- Bilgileri değiştirmek için: Profil > Kişiler > "Düzenle".
+- Tek kişi / çift seçimini sonradan değiştirmek için: Profil > "Tüm verilerimi sil"
+  (önce yedek al) ve yeniden kayıt ol.
+- Günlük harcama, günlük adım sayısından hesaplanır. Haftalık spor süresi ayrıca
+  eklenmez (aynı sporu iki kez saymamak için); sporlarını Aktivite sayfasına eklersen
+  yaktığın kalori günlük bütçene eklenir.
+- Önceki sürümü kullananlar: verilerin korunur, kayıt ekranı çıkmaz. Profil > Düzenle ile
+  ad ve doğum tarihini ekleyebilirsin.
+- Güncelleme: dosyaları aynı yere yükle; uygulamayı bir kez kapatıp açınca yeni sürüm gelir.
