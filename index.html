@@ -142,7 +142,11 @@ input[type=range]{padding:0;accent-color:var(--accent);height:28px}
 .fz.bad{background:rgba(192,57,43,.13);border-color:var(--danger)}
 
 .seg{display:flex;gap:6px;margin:10px 0}
-.seg button{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);padding:9px 4px;font-size:14px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{background:var(--soft);color:var(--text);border:1px solid var(--line);padding:7px 10px;font-size:13px;border-radius:999px}
+.gchip:hover{background:var(--soft)}
+.gchip.on{background:var(--danger);border-color:var(--danger);color:#fff}
+.seg button{flex:1;padding:9px 2px!important;font-size:13px!important;background:var(--card);color:var(--text);border:1px solid var(--line);padding:9px 4px;font-size:14px}
 .seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .chips{display:flex;gap:5px;margin-bottom:12px}
 .mslot{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--soft)}
@@ -750,8 +754,31 @@ var Menu = (function(){
     badem:['Badem',579,21,22,50,650,'Yağ, Kuruyemiş & Diğer'], findik:['Fındık',628,15,17,61,450,'Yağ, Kuruyemiş & Diğer'],
     fistik:['Fıstık ezmesi',588,25,20,50,280,'Yağ, Kuruyemiş & Diğer'], zeytin:['Zeytin',145,1,4,15,200,'Yağ, Kuruyemiş & Diğer'],
     bal:['Bal',304,0.3,82,0,380,'Yağ, Kuruyemiş & Diğer'], salca:['Domates salçası',82,4,19,0.5,110,'Yağ, Kuruyemiş & Diğer'],
-    hurma:['Hurma',282,2.5,75,0.4,280,'Yağ, Kuruyemiş & Diğer']
+    hurma:['Hurma',282,2.5,75,0.4,280,'Yağ, Kuruyemiş & Diğer'],
+    kuzu:['Kuzu but / kuşbaşı',230,25,0,15,950,'Et & Balık'], biftek:['Dana bonfile / biftek',190,26,0,9,1500,'Et & Balık'],
+    hindi:['Hindi göğüs',135,30,0,1.5,300,'Et & Balık'], hindi_fume:['Hindi füme',110,17,1.5,4,420,'Et & Balık'],
+    karides:['Karides',99,24,0.2,0.3,900,'Et & Balık'], levrek:['Levrek / çipura fileto',124,24,0,3,650,'Et & Balık'], sucuk:['Sucuk',450,21,2,40,650,'Et & Balık'],
+    kasar:['Kaşar peyniri',330,25,1,25,430,'Süt & Yumurta'], hellim:['Hellim',320,21,2,25,480,'Süt & Yumurta'], suzme:['Süzme yoğurt',95,9,4,5,140,'Süt & Yumurta'],
+    labne:['Labne',200,6,4,18,300,'Süt & Yumurta'], mozzarella:['Mozzarella',280,22,2,22,380,'Süt & Yumurta'], tulum:['Tulum peyniri',350,22,2,28,420,'Süt & Yumurta'],
+    kinoa:['Kinoa',368,14,64,6,300,'Bakliyat & Tahıl'], kuskus:['Tam buğday kuskus',350,12,72,1.5,110,'Bakliyat & Tahıl'], ymercimek:['Yeşil mercimek',340,24,56,1.5,110,'Bakliyat & Tahıl'],
+    granola:['Granola (şekersiz)',420,10,60,15,260,'Bakliyat & Tahıl'],
+    avokado:['Avokado',160,2,9,15,220,'Sebze & Meyve'], tatlipatates:['Tatlı patates',86,1.6,20,0.1,60,'Sebze & Meyve'], pirasa:['Pırasa',61,1.5,14,0.3,55,'Sebze & Meyve'],
+    tazefasulye:['Taze fasulye',31,1.8,7,0.2,90,'Sebze & Meyve'], bamya:['Bamya',33,1.9,7,0.2,150,'Sebze & Meyve'], roka:['Roka',25,2.6,3.7,0.7,110,'Sebze & Meyve'],
+    misir:['Mısır (konserve)',86,3,19,1.2,90,'Sebze & Meyve'], cilek:['Çilek',32,0.7,8,0.3,160,'Sebze & Meyve'], kivi:['Kivi',61,1.1,15,0.5,110,'Sebze & Meyve'],
+    armut:['Armut',57,0.4,15,0.1,45,'Sebze & Meyve'], sarimsak:['Sarımsak',149,6.4,33,0.5,200,'Sebze & Meyve'], yabanmersini:['Yaban mersini',57,0.7,14,0.3,500,'Sebze & Meyve'],
+    kaju:['Kaju',553,18,30,44,700,'Yağ, Kuruyemiş & Diğer'], antep:['Antep fıstığı',560,20,28,45,1100,'Yağ, Kuruyemiş & Diğer'], kayisi:['Kuru kayısı',241,3.4,63,0.5,260,'Yağ, Kuruyemiş & Diğer'],
+    chia:['Chia tohumu',486,17,42,31,420,'Yağ, Kuruyemiş & Diğer'], tahin:['Tahin',595,17,21,54,320,'Yağ, Kuruyemiş & Diğer'], pekmez:['Pekmez',290,1,72,0,150,'Yağ, Kuruyemiş & Diğer'],
+    tereyagi:['Tereyağı',717,0.9,0.1,81,520,'Yağ, Kuruyemiş & Diğer']
   };
+  // Alerji / sevmeme grupları (hızlı seçim için)
+  var GROUPS = [
+    ['Gluten (buğday, yulaf)',['ekmek','lavas','makarna','bulgur','yulaf','kuskus','granola']],
+    ['Süt ürünleri',['sut','yogurt','kefir','peynir','lor','kasar','hellim','suzme','labne','mozzarella','tulum','tereyagi']],
+    ['Yumurta',['yumurta']], ['Kuruyemiş ve fıstık',['ceviz','badem','findik','fistik','kaju','antep']], ['Susam (tahin)',['tahin']],
+    ['Balık',['ton','somon','hamsi','levrek']], ['Kabuklu deniz ürünü',['karides']], ['Kırmızı et',['kiyma','kusbasi','kuzu','biftek','sucuk']],
+    ['Tavuk ve hindi',['tavuk_g','tavuk_but','hindi','hindi_fume']], ['Baklagiller',['mercimek','ymercimek','nohut','fasulye','tazefasulye']],
+    ['Mantar',['mantar']], ['Soğan ve sarımsak',['sogan','sarimsak']], ['Domates',['domates','salca']]
+  ];
   var CATS = ['Et & Balık','Süt & Yumurta','Sebze & Meyve','Bakliyat & Tahıl','Ekmek','Yağ, Kuruyemiş & Diğer'];
   var SLOTS = [{ n:'Kahvaltı', s:0.25, e:'🌅' }, { n:'Öğle', s:0.32, e:'☀️' }, { n:'Akşam', s:0.33, e:'🌙' }, { n:'Ara öğün', s:0.10, e:'🍎' }];
   // [id, ad, emoji, öğünler, dakika, [[malzeme, gram], ...], [adımlar]]   (1 porsiyon)
@@ -787,7 +814,68 @@ var Menu = (function(){
     ['kefir_hurma','Kefir + hurma','🥤',['Ara öğün'],2,[['kefir',200],['hurma',30]],['Kefiri bardağa doldur, hurma ile ye.']],
     ['yumurta_domates','Haşlanmış yumurta + domates','🥚',['Ara öğün'],10,[['yumurta',110],['domates',100]],['Yumurtaları 8 dakika haşla.','Dilimlenmiş domates ile ye.']],
     ['portakal_findik','Portakal + fındık','🍊',['Ara öğün'],2,[['portakal',180],['findik',20]],['Portakalı soy, fındıkla birlikte ye.']],
-    ['ekmek_peynir','Peynirli ekmek + salatalık','🥖',['Ara öğün'],3,[['ekmek',40],['peynir',30],['salatalik',50]],['Ekmeğe peynir koy, salatalıkla ye.']]
+    ['ekmek_peynir','Peynirli ekmek + salatalık','🥖',['Ara öğün'],3,[['ekmek',40],['peynir',30],['salatalik',50]],['Ekmeğe peynir koy, salatalıkla ye.']],
+    ['avokadolu_tost','Avokadolu yumurtalı tost','🥑',['Kahvaltı'],10,[['ekmek',80],['avokado',70],['yumurta',110],['domates',50]],['Yumurtaları tavada pişir veya haşla.','Ekmeği kızart, ezilmiş avokadoyu sür.','Yumurta ve domates dilimlerini üzerine koy.']],
+    ['sucuklu_yumurta','Sucuklu yumurta','🍳',['Kahvaltı'],10,[['sucuk',50],['yumurta',110],['ekmek',60],['domates',80],['biber',30]],['Sucuk dilimlerini kendi yağında kızart.','Yumurtaları üzerine kır ve pişir.','Ekmek ve domates-biberle servis et.']],
+    ['hellim_tabagi','Izgara hellimli kahvaltı tabağı','🧀',['Kahvaltı'],10,[['hellim',70],['domates',80],['salatalik',60],['zeytin',25],['ekmek',60],['bal',10]],['Hellimi kuru tavada iki yüzü kızarana kadar ızgara yap.','Domates, salatalık, zeytin ve ekmekle tabağa diz.','Balla servis et.']],
+    ['granola_kase','Granolalı süzme yoğurt kasesi','🥣',['Kahvaltı','Ara öğün'],5,[['granola',50],['suzme',150],['cilek',80],['bal',8]],['Süzme yoğurdu kaseye al.','Çilek, granola ve bal ekle.']],
+    ['chia_puding','Chia pudingi','🍮',['Kahvaltı','Ara öğün'],5,[['chia',30],['sut',200],['kivi',80],['bal',10],['badem',15]],['Chia tohumunu sütle karıştır, buzdolabında en az 4 saat (veya gece boyunca) beklet.','Kivi dilimleri, badem ve balla servis et.']],
+    ['yulaf_pankek','Muzlu yulaf pankek','🥞',['Kahvaltı'],15,[['yulaf',60],['yumurta',55],['sut',100],['muz',80],['bal',10],['fistik',10]],['Yulaf, yumurta, süt ve ezilmiş muzu karıştır.','Yapışmaz tavada küçük pankekler pişir.','Fıstık ezmesi ve balla servis et.']],
+    ['kasarli_menemen','Kaşarlı menemen','🍳',['Kahvaltı'],15,[['yumurta',110],['kasar',30],['domates',100],['biber',40],['ekmek',60]],['Biberi ve domatesi pişir.','Yumurtaları kır, üzerine rendelenmiş kaşar serp, karıştır.','Ekmekle servis et.']],
+    ['somonlu_labne','Somonlu labneli kahvaltı','🍣',['Kahvaltı'],10,[['ekmek',80],['labne',40],['somon',70],['salatalik',60],['limon',10]],['Somonu fırında veya tavada pişirip soğut.','Ekmeğe labne sür, somon ve salatalık dilimlerini ekle.','Limon sık.']],
+    ['hindi_sandvic','Hindi füme & kaşarlı sandviç','🥪',['Kahvaltı','Ara öğün'],6,[['ekmek',80],['hindi_fume',50],['kasar',30],['marul',30],['domates',50]],['Ekmeğe marul, hindi füme, kaşar ve domates koy.','İstersen tost makinesinde ısıt.']],
+    ['kefir_smoothie','Meyveli kefir smoothie','🥤',['Kahvaltı','Ara öğün'],5,[['kefir',250],['muz',100],['yabanmersini',50],['yulaf',30],['bal',8]],['Tüm malzemeyi blenderdan geçir.']],
+    ['ispanakli_gozleme','Ispanaklı peynirli lavaş gözleme','🥬',['Kahvaltı','Akşam'],12,[['lavas',80],['ispanak',100],['peynir',50],['zeytinyagi',6]],['Ispanağı sotele, ezilmiş peynirle karıştır.','Lavaşa sar, kuru tavada iki tarafını kızart.']],
+    ['pirasali_omlet','Pırasalı omlet','🍳',['Kahvaltı','Akşam'],15,[['yumurta',165],['pirasa',100],['peynir',20],['zeytinyagi',6],['ekmek',40]],['Pırasayı zeytinyağında yumuşayana kadar sotele.','Çırpılmış yumurtayı ve peyniri ekle, pişir.']],
+    ['tahin_pekmez','Tahin-pekmez, ceviz ve elma','🍯',['Kahvaltı'],5,[['ekmek',80],['tahin',20],['pekmez',20],['ceviz',15],['elma',100]],['Tahin ve pekmezi karıştırıp ekmeğe sür.','Ceviz ve elma dilimleriyle ye.']],
+    ['kuzu_firin','Fırında kuzu & patlıcan + bulgur','🐑',['Öğle','Akşam'],60,[['kuzu',130],['bulgur',60],['domates',80],['sogan',25],['zeytinyagi',8],['patlican',80]],['Kuzu etini soğan, domates ve patlıcanla tepsiye diz.','Zeytinyağı ve baharat ekle, 180°C fırında 50 dakika pişir.','Bulgur pilavıyla sun.']],
+    ['biftek_tabagi','Biftek + fırın sebze + patates','🥩',['Öğle','Akşam'],25,[['biftek',150],['patates',150],['brokoli',100],['zeytinyagi',8],['tereyagi',5]],['Bifteği oda ısısına getirip tuzla, çok sıcak tavada her yüzü 3 dakika mühürle.','Patates ve brokoliyi fırında veya haşlayıp tereyağıyla ele.','Dinlendirip dilimleyerek sun.']],
+    ['karides_guvec','Karides güveç + pilav','🦐',['Öğle','Akşam'],30,[['karides',150],['domates',120],['biber',40],['sarimsak',5],['kasar',30],['pirinc',60],['zeytinyagi',8]],['Sarımsak ve biberi zeytinyağında kavur, domatesi ekle.','Karidesleri ekleyip 4-5 dakika pişir.','Güveç kabına al, üzerine kaşar serp, fırında 10 dakika kızart.','Pilavla sun.']],
+    ['levrek_kinoa','Izgara levrek + roka + kinoa','🐟',['Öğle','Akşam'],25,[['levrek',160],['roka',60],['domates',60],['kinoa',60],['zeytinyagi',10],['limon',15]],['Kinoayı 15 dakika haşla.','Levreği zeytinyağı ve limonla ızgarada pişir.','Roka-domates salatasıyla sun.']],
+    ['hindi_firin','Fırın hindi göğsü + tatlı patates','🦃',['Öğle','Akşam'],40,[['hindi',160],['tatlipatates',180],['brokoli',100],['zeytinyagi',8]],['Hindiyi baharatla, tatlı patates ve brokoliyle tepsiye diz.','200°C fırında 30-35 dakika pişir.']],
+    ['kinoa_bowl','Tavuklu kinoa bowl','🥗',['Öğle','Akşam'],25,[['tavuk_g',130],['kinoa',60],['avokado',50],['domates',80],['salatalik',60],['zeytinyagi',8],['limon',10]],['Kinoayı haşla, tavuğu ızgara yap.','Sebzeler ve avokadoyla kaseye diz, limon ve zeytinyağı ekle.']],
+    ['taze_fasulye','Zeytinyağlı taze fasulye + bulgur + yoğurt','🫛',['Öğle','Akşam'],40,[['tazefasulye',200],['domates',80],['sogan',30],['zeytinyagi',12],['bulgur',50],['yogurt',100]],['Soğanı zeytinyağında kavur, fasulye ve domatesi ekle.','Kısık ateşte kapağı kapalı 30 dakika pişir.','Bulgur pilavı ve yoğurtla sun.']],
+    ['etli_bamya','Etli bamya + pirinç pilavı','🥘',['Öğle','Akşam'],45,[['kusbasi',90],['bamya',200],['domates',80],['sogan',30],['zeytinyagi',8],['pirinc',50]],['Eti soğanla kavur, suyunu çekene kadar pişir.','Bamya ve domatesi ekle, 20 dakika pişir.','Pilavla sun.']],
+    ['yesil_mercimek','Yeşil mercimek yemeği + yoğurt','🍲',['Öğle','Akşam'],35,[['ymercimek',70],['sogan',30],['havuc',40],['salca',10],['zeytinyagi',8],['yogurt',120],['ekmek',40]],['Soğan, havuç ve salçayı kavur.','Yıkanmış mercimeği ve suyu ekle, 25 dakika pişir.','Yoğurt ve ekmekle ye.']],
+    ['karniyarik','Karnıyarık + pilav','🍆',['Öğle','Akşam'],50,[['patlican',250],['kiyma',90],['sogan',40],['domates',80],['biber',30],['zeytinyagi',15],['pirinc',40]],['Patlıcanları alacalı soyup fırında yumuşat.','Kıymalı harcı soğan, domates ve biberle hazırla.','Patlıcanları yarıp harcı doldur, 20 dakika fırında pişir.']],
+    ['imam_bayildi','İmam bayıldı + yoğurt','🍆',['Öğle','Akşam'],50,[['patlican',250],['sogan',60],['domates',100],['sarimsak',5],['zeytinyagi',20],['yogurt',100],['ekmek',50]],['Patlıcanları kızartıp ortalarını yar.','Soğan, domates ve sarımsakla harç yapıp doldur.','Fırında 25 dakika pişir; soğuk veya ılık yoğurtla ye.']],
+    ['tavuk_sis','Tavuk şiş + bulgur + közlenmiş biber','🍢',['Öğle','Akşam'],30,[['tavuk_g',150],['biber',60],['domates',60],['bulgur',60],['yogurt',50],['zeytinyagi',8]],['Tavuğu yoğurt ve baharatla 30 dakika marine et.','Biber ve domatesle şişe dizip pişir.','Bulgur pilavı ile sun.']],
+    ['kofte_patates','Fırın köfte-patates','🥔',['Öğle','Akşam'],45,[['kiyma',120],['patates',200],['domates',80],['biber',40],['zeytinyagi',8],['sogan',20]],['Köfteleri yoğurup tepsiye diz.','Patates, domates ve biberi çevresine ekle.','200°C fırında 35 dakika pişir.']],
+    ['tavuk_kuskus','Tavuklu sebzeli kuskus','🍛',['Öğle','Akşam'],25,[['tavuk_g',120],['kuskus',70],['kabak',80],['havuc',50],['nohut',30],['zeytinyagi',8]],['Tavuk ve sebzeleri zeytinyağında sotele.','Kuskusu sıcak suyla demle.','Karıştırıp sun.']],
+    ['lorlu_makarna','Ispanaklı lorlu makarna','🍝',['Öğle','Akşam'],20,[['makarna',80],['ispanak',100],['lor',80],['sarimsak',3],['zeytinyagi',8],['ceviz',10]],['Makarnayı haşla.','Sarımsak ve ıspanağı sotele, lor peynirini ekle.','Makarna ile karıştır, ceviz serp.']],
+    ['ton_makarna','Ton balıklı makarna salatası','🥗',['Öğle','Akşam'],20,[['makarna',70],['ton',90],['misir',40],['domates',60],['salatalik',50],['zeytinyagi',8],['limon',10]],['Makarnayı haşla ve soğut.','Ton, mısır ve doğranmış sebzelerle karıştır.','Zeytinyağı ve limonla tatlandır.']],
+    ['mercimek_kofte','Fırın mercimek köftesi + yeşillik','🥬',['Öğle','Akşam'],30,[['mercimek',60],['bulgur',30],['sogan',30],['salca',10],['zeytinyagi',10],['marul',60],['limon',10]],['Mercimeği haşla, bulguru demle.','Salçalı soğanla yoğur, köfte şekli ver.','Marul ve limonla sun.']],
+    ['pirasa_zeytinyagli','Zeytinyağlı pırasa + bulgur pilavı + yoğurt','🥬',['Öğle','Akşam'],40,[['pirasa',250],['havuc',50],['pirinc',30],['zeytinyagi',12],['bulgur',40],['yogurt',100]],['Pırasa, havuç ve pirinci zeytinyağında kavur.','Su ekleyip kısık ateşte pişir.','Bulgur pilavı ve yoğurtla sun.']],
+    ['tavuk_curry','Tavuklu körili pirinç','🍛',['Öğle','Akşam'],30,[['tavuk_g',130],['pirinc',70],['sut',80],['sogan',30],['biber',40],['zeytinyagi',8]],['Tavuk, soğan ve biberi kavur.','Köri, süt ve az su ekleyip 10 dakika pişir.','Haşlanmış pirinçle sun.']],
+    ['frittata','Sebzeli kaşarlı frittata','🍳',['Öğle','Akşam'],25,[['yumurta',165],['kabak',80],['mantar',60],['kasar',30],['zeytinyagi',6],['domates',80],['ekmek',40]],['Kabak ve mantarı sotele.','Çırpılmış yumurta ve kaşarı ekle.','Kapağı kapatıp kısık ateşte veya fırında pişir.']],
+    ['mantarli_tavuk','Mantarlı tavuk + makarna','🍄',['Öğle','Akşam'],25,[['tavuk_g',130],['mantar',150],['sarimsak',3],['sut',50],['zeytinyagi',8],['makarna',60]],['Tavuğu şeritler halinde kavur.','Mantar, sarımsak ve sütü ekle, sosu koyulaştır.','Haşlanmış makarnayla sun.']],
+    ['etli_nohut','Etli nohut + pilav','🥘',['Öğle','Akşam'],50,[['kusbasi',90],['nohut',50],['sogan',30],['salca',10],['zeytinyagi',8],['pirinc',50],['domates',60]],['Nohutu önceden haşla.','Eti soğan ve salçayla pişir, nohutu ekle.','Pilavla sun.']],
+    ['kuzu_guvec','Kuzu sebze güveç','🍲',['Öğle','Akşam'],70,[['kuzu',120],['patates',120],['havuc',50],['biber',40],['domates',80],['zeytinyagi',8]],['Tüm malzemeyi güveç kabına diz.','Zeytinyağı, tuz ve su ekle.','180°C fırında 1 saat pişir.']],
+    ['somon_kinoa','Somon + kinoa + ıspanak','🍣',['Öğle','Akşam'],25,[['somon',150],['kinoa',60],['ispanak',100],['zeytinyagi',8],['limon',15]],['Kinoayı haşla.','Somonu tavada veya fırında pişir.','Ispanağı sotele, hepsini birlikte sun.']],
+    ['hindi_kofte','Hindili ev köftesi + lavaş + salata','🥙',['Öğle','Akşam'],25,[['hindi',150],['yulaf',20],['sogan',20],['lavas',60],['marul',50],['domates',60],['yogurt',50]],['Hindi, yulaf ve soğanı yoğurup köfte yap.','Tavada pişir.','Lavaş, salata ve yoğurtla sun.']],
+    ['peynirli_tavuk','Fırında peynirli tavuk + sebze','🧀',['Öğle','Akşam'],35,[['tavuk_g',150],['mozzarella',40],['domates',100],['biber',40],['patates',120],['zeytinyagi',6]],['Tavuğu baharatlayıp tepsiye koy, yanına patates ve sebzeleri diz.','Son 10 dakikada üzerine mozzarella serp.','200°C fırında 30 dakika pişir.']],
+    ['akdeniz_salata','Peynirli nohutlu Akdeniz salatası','🥗',['Öğle','Akşam'],15,[['nohut',50],['tulum',40],['domates',80],['salatalik',60],['zeytin',20],['zeytinyagi',10],['ekmek',50]],['Haşlanmış nohut ve doğranmış sebzeleri karıştır.','Tulum peyniri ve zeytin ekle.','Zeytinyağıyla tatlandır, ekmekle ye.']],
+    ['biber_dolma','Zeytinyağlı biber dolma + yoğurt','🫑',['Öğle','Akşam'],50,[['biber',150],['pirinc',50],['sogan',40],['domates',60],['zeytinyagi',15],['yogurt',120],['maydanoz',10]],['Pirinç, soğan, domates ve maydanozla iç harç hazırla.','Biberlere doldurup tencereye diz.','Su ekleyip kısık ateşte 35 dakika pişir.']],
+    ['yayla_corba','Yayla çorbası + tavuk + ekmek','🍵',['Öğle','Akşam'],30,[['yogurt',150],['pirinc',30],['yumurta',55],['tereyagi',8],['tavuk_g',100],['ekmek',50]],['Pirinci haşlayıp tavuğu ayrı pişirerek didikle.','Yoğurt ve yumurtayı çırpıp çorbaya yavaşça ekle.','Tereyağı ile servis et.']],
+    ['domates_corba','Domates çorbası + kaşarlı tost','🍅',['Öğle','Akşam'],25,[['domates',250],['yulaf',15],['sut',100],['tereyagi',8],['ekmek',60],['kasar',30]],['Domatesleri rendele, tereyağında pişir.','Yulaf ve sütü ekle, blenderdan geçir.','Kaşarlı tostla sun.']],
+    ['kabak_corba','Kabak çorbası + peynirli ekmek','🎃',['Öğle','Akşam'],30,[['kabak',250],['patates',60],['sogan',30],['sut',80],['ekmek',60],['peynir',40],['zeytinyagi',6]],['Kabak, patates ve soğanı pişir.','Süt ekleyip blenderdan geçir.','Peynirli ekmekle sun.']],
+    ['humus_tabagi','Ev yapımı humus tabağı','🧆',['Öğle','Akşam'],20,[['nohut',70],['tahin',20],['limon',15],['zeytinyagi',8],['sarimsak',3],['ekmek',60],['domates',80],['salatalik',60]],['Haşlanmış nohut, tahin, limon ve sarımsağı blenderdan geçir.','Zeytinyağı gezdir.','Ekmek ve sebzelerle sun.']],
+    ['biftek_salata','Biftekli roka salatası','🥗',['Öğle','Akşam'],20,[['biftek',120],['roka',60],['domates',80],['kaju',15],['zeytinyagi',10],['ekmek',40]],['Bifteği tavada mühürle, dinlendirip dilimle.','Roka ve domatesin üzerine diz.','Kaju ve zeytinyağı ekle.']],
+    ['tavuk_avokado','Tavuklu avokado salatası','🥑',['Öğle','Akşam'],20,[['tavuk_g',130],['avokado',80],['marul',60],['domates',80],['misir',40],['zeytinyagi',8],['ekmek',50]],['Tavuğu ızgara yapıp şeritler halinde kes.','Sebze ve avokadoyla karıştır.','Zeytinyağı ekle, ekmekle sun.']],
+    ['karides_makarna','Karidesli makarna','🦐',['Öğle','Akşam'],25,[['karides',120],['makarna',80],['domates',100],['sarimsak',4],['zeytinyagi',10],['maydanoz',10]],['Makarnayı haşla.','Sarımsağı yağda kavur, domates ve karidesi ekle.','Makarna ile karıştırıp maydanoz serp.']],
+    ['kuskus_somon','Somonlu kuskus bowl','🍣',['Öğle','Akşam'],25,[['somon',140],['kuskus',60],['kabak',80],['domates',60],['zeytinyagi',8],['limon',10]],['Kuskusu demle.','Somon ve kabağı fırında/tavada pişir.','Hepsini bowl içinde birleştir.']],
+    ['sebzeli_pilav_tavuk','Sebzeli tavuklu pilav','🍚',['Öğle','Akşam'],35,[['tavuk_but',150],['pirinc',70],['havuc',40],['biber',40],['sogan',20],['zeytinyagi',8]],['Tavuğu doğrayıp kavur.','Sebzeleri ve pirinci ekle, 1,5 kat su ile pişir.','Demlenmeye bırakıp sun.']],
+    ['suzme_yaban','Süzme yoğurt + yaban mersini','🫐',['Ara öğün','Kahvaltı'],3,[['suzme',150],['yabanmersini',60],['bal',8]],['Süzme yoğurdu yaban mersini ve balla ye.']],
+    ['kaju_kayisi','Kaju + kuru kayısı','🥜',['Ara öğün'],2,[['kaju',25],['kayisi',30]],['Kaju ve kayısıyı birlikte ye.']],
+    ['hindi_rulo','Hindili lavaş rulo','🌯',['Ara öğün'],5,[['hindi_fume',60],['lavas',40],['marul',20],['domates',30]],['Lavaşa hindi füme ve sebzeleri koyup sar.']],
+    ['avokadolu_ekmek','Avokadolu ekmek','🥑',['Ara öğün'],5,[['avokado',80],['ekmek',40],['limon',5]],['Avokadoyu ezip ekmeğe sür, limon sık.']],
+    ['cilekli_kefir','Çilekli kefir','🍓',['Ara öğün'],3,[['kefir',200],['cilek',100]],['Kefir ve çileği blenderdan geçir veya ayrı ye.']],
+    ['antep_armut','Antep fıstığı + armut','🍐',['Ara öğün'],2,[['antep',20],['armut',150]],['Armudu fıstıkla birlikte ye.']],
+    ['granola_sut','Granola + süt','🥛',['Ara öğün','Kahvaltı'],3,[['granola',40],['sut',150]],['Granolayı süte ekle.']],
+    ['humus_havuc','Humus + havuç çubukları','🥕',['Ara öğün'],8,[['nohut',40],['tahin',10],['havuc',120],['limon',5],['zeytinyagi',3]],['Haşlanmış nohut, tahin ve limonu ezip humus yap.','Havuç çubuklarıyla ye.']],
+    ['mozzarella_domates','Mozzarella + domates','🍅',['Ara öğün'],3,[['mozzarella',50],['domates',120],['zeytinyagi',4]],['Dilimleri üst üste dizip zeytinyağı gezdir.']],
+    ['kivi_badem','Kivi + badem','🥝',['Ara öğün'],2,[['kivi',150],['badem',20]],['Kiviyi bademle ye.']],
+    ['hurma_top','Hurmalı yulaf topları','🍪',['Ara öğün'],10,[['yulaf',30],['hurma',30],['fistik',10]],['Hurmayı ezip yulaf ve fıstık ezmesiyle yoğur.','Toplar yapıp dinlendir.']]
   ];
   var RECIPES = R.map(function(a){ return { id:a[0], n:a[1], e:a[2], m:a[3], t:a[4], ing:a[5], steps:a[6] }; });
   var BY = {}; RECIPES.forEach(function(r){ BY[r.id] = r; });
@@ -803,25 +891,30 @@ var Menu = (function(){
   function clampM(m){ return Math.max(0.5, Math.min(2.5, m)); }
   function q(m){ return Math.round(m * 4) / 4; }
 
-  // o: { target, protein, budget, seed, prices }
+  function allowed(r, excl){ if (!excl) return true; for (var i = 0; i < r.ing.length; i++) if (excl[r.ing[i][0]]) return false; return true; }
+  function pool(excl){ return RECIPES.filter(function(r){ return allowed(r, excl); }); }
+  function slotCounts(excl){ var p = pool(excl); return SLOTS.map(function(sl){ return p.filter(function(r){ return r.m.indexOf(sl.n) >= 0; }).length; }); }
+  // o: { target, protein, budget, seed, prices, excl, style: 'rich' | 'balanced' }
   function plan(o){
-    var rnd = prng(o.seed || 1), prices = o.prices || {}, st = {}, i, d, s, ri;
+    var rnd = prng(o.seed || 1), prices = o.prices || {}, st = {}, i, d, s, ri, AV = pool(o.excl);
+    if (slotCounts(o.excl).some(function(n){ return n < 1; })) return { error: 'slot', counts: slotCounts(o.excl) };
     RECIPES.forEach(function(r){ st[r.id] = stats(r, prices); });
     var tp = o.protein / o.target;
-    var jit = []; for (d = 0; d < 7; d++) { jit[d] = []; for (s = 0; s < 4; s++) { jit[d][s] = {}; RECIPES.forEach(function(r){ jit[d][s][r.id] = rnd() * 0.35; }); } }
-    function build(lam){
+    var jit = []; for (d = 0; d < 7; d++) { jit[d] = []; for (s = 0; s < 4; s++) { jit[d][s] = {}; AV.forEach(function(r){ jit[d][s][r.id] = rnd() * 0.35; }); } }
+    function build(lam, tc){
       var days = [], total = 0, week = {};
       for (d = 0; d < 7; d++) {
         var day = [], dk = 0, today = {};
         for (s = 0; s < 4; s++) {
           var slotK = o.target * SLOTS[s].s, best = null;
-          RECIPES.forEach(function(r){
+          AV.forEach(function(r){
             if (r.m.indexOf(SLOTS[s].n) < 0) return;
             var x = st[r.id], m = clampM(q(slotK / x.k)), kerr = Math.abs(m * x.k - slotK) / slotK;
             var perr = Math.max(0, (tp - x.p / x.k) / tp);
             var rep = (week[r.id] || 0) * 0.7 + (today[r.id] ? 5 : 0);
             for (var b = 1; b <= 2; b++) if (days[d - b]) days[d - b].forEach(function(z){ if (z.rid === r.id) rep += 2.5 / b; });
             var sc = 2 * kerr + 1.3 * perr + lam * (m * x.cost) / 50 + rep + jit[d][s][r.id];
+            if (tc) { var ts = tc * SLOTS[s].s; sc += 1.2 * Math.abs(m * x.cost - ts) / ts; }
             if (!best || sc < best.sc) best = { sc: sc, rid: r.id, mult: m };
           });
           day.push({ rid: best.rid, mult: best.mult }); week[best.rid] = (week[best.rid] || 0) + 1; today[best.rid] = 1; dk += best.mult * st[best.rid].k;
@@ -841,10 +934,16 @@ var Menu = (function(){
       }
       return { days: days, cost: total };
     }
-    var lams = [0, 0.3, 0.6, 1, 1.6, 2.5, 4, 6, 10, 16, 30, 60, 120, 300], res = null, last = null;
+    var lams = [0, 0.08, 0.16, 0.3, 0.45, 0.6, 0.8, 1, 1.3, 1.6, 2, 2.5, 3.2, 4, 6, 10, 16, 30, 60, 120, 300], res = null, last = null;
     for (i = 0; i < lams.length; i++) { last = build(lams[i]); last.lam = lams[i]; if (!(o.budget > 0) || last.cost <= o.budget) { res = last; break; } }
     if (!res) { res = last; res.over = true; }
     res.minCost = last.cost;
+    // Zengin stil: bütçe fazlaysa her öğünde bütçeye yakın nitelikte (daha pahalı) tarifler seç
+    if (!res.over && o.style === 'rich' && o.budget > 0 && res.lam === 0 && res.cost < 0.93 * o.budget) {
+      var tc = Math.min(o.budget / 7, 700), best = res;
+      for (i = 0; i < 12; i++) { var t = build(0, tc); t.lam = 0; if (t.cost <= o.budget) { if (t.cost > best.cost) best = t; break; } tc *= 0.93; }
+      res = best; res.minCost = last.cost;
+    }
     return res;
   }
   function dayTotals(day, prices){
@@ -854,9 +953,9 @@ var Menu = (function(){
   }
   function weekCost(days, prices){ var c = 0; days.forEach(function(d){ c += dayTotals(d, prices).cost; }); return c; }
   // Alternatif tarif: aynı öğün için sıradaki en uygun tarif
-  function alternative(slotIdx, curId, target, protein, prices, skip){
+  function alternative(slotIdx, curId, target, protein, prices, skip, excl){
     var slotK = target * SLOTS[slotIdx].s, tp = protein / target, list = [];
-    RECIPES.forEach(function(r){
+    pool(excl).forEach(function(r){
       if (r.m.indexOf(SLOTS[slotIdx].n) < 0) return;
       var x = stats(r, prices), m = clampM(q(slotK / x.k));
       list.push({ rid: r.id, mult: m, sc: 2 * Math.abs(m * x.k - slotK) / slotK + 1.3 * Math.max(0, (tp - x.p / x.k) / tp) });
@@ -879,7 +978,7 @@ var Menu = (function(){
     });
     return items;
   }
-  return { I: I, CATS: CATS, SLOTS: SLOTS, RECIPES: RECIPES, BY: BY, stats: stats, plan: plan, dayTotals: dayTotals, weekCost: weekCost, alternative: alternative, shopping: shopping, price: price };
+  return { I: I, GROUPS: GROUPS, allowed: allowed, pool: pool, slotCounts: slotCounts, CATS: CATS, SLOTS: SLOTS, RECIPES: RECIPES, BY: BY, stats: stats, plan: plan, dayTotals: dayTotals, weekCost: weekCost, alternative: alternative, shopping: shopping, price: price };
 })();
 /*MENU-END*/
 </script>
@@ -890,10 +989,10 @@ var Menu = (function(){
   var PAGES = ['home','add','diary','act','menu','me'];
   var MODELS = ['gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
   var FOODS = FOOD_ROWS.map(function(a){ return { n: a[0], k: a[1], p: a[2], c: a[3], f: a[4], g: a[5], u: a[6] }; });
-  var PKEYS = ['name','surname','sex','birth','height','startWeight','goalWeight','pace','life','weeks','sport','steps','budget','menu','weights','diary','acts'];
+  var PKEYS = ['name','surname','sex','birth','height','startWeight','goalWeight','pace','life','weeks','sport','steps','budget','menu','excl','style','weights','diary','acts'];
   function newPerson(sex){
     return { name:'', surname:'', sex: sex || '', birth:'', age:null, height:null, startWeight:null, goalWeight:null, pace:0.5, life:1.3,
-      weeks:null, sport:0, steps:null, startDate:'', budget:null, menu:null, weights:{}, diary:{}, acts:{} };
+      weeks:null, sport:0, steps:null, startDate:'', budget:null, menu:null, excl:{}, style:'rich', weights:{}, diary:{}, acts:{} };
   }
   var state = { v:3, onboarded:false, mode:'single', active:0, people:[newPerson('')], apiKey:'', model:'', engine:'auto', custom:[], prices:{}, shop:{} };
   // Eski kodun okuduğu alanlar, etkin kişinin alanlarına yönlenir (kaydedilmez).
@@ -940,6 +1039,8 @@ var Menu = (function(){
     if (!p.weights || typeof p.weights !== 'object') p.weights = {};
     if (!p.diary || typeof p.diary !== 'object') p.diary = {};
     if (!p.acts || typeof p.acts !== 'object') p.acts = {};
+    if (!p.excl || typeof p.excl !== 'object') p.excl = {};
+    if (p.style !== 'balanced') p.style = 'rich';
     return p;
   }
   function load(){
@@ -1736,6 +1837,8 @@ var Menu = (function(){
     out.sport = fin(d.sport, 0, 40) ? d.sport : 0;
     out.steps = fin(d.steps, 0, 60000) ? d.steps : null;
     out.budget = fin(d.budget, 0, 1000000) ? d.budget : null; out.menu = cleanMenu(d.menu);
+    out.style = d.style === 'balanced' ? 'balanced' : 'rich';
+    if (isObj(d.excl)) Object.keys(d.excl).forEach(function(k){ if (Menu.I[k] && d.excl[k] === true) out.excl[k] = true; });
     if (typeof d.startDate === 'string' && DATE_RE.test(d.startDate)) out.startDate = d.startDate;
     if (isObj(d.weights)) Object.keys(d.weights).forEach(function(k){ if (DATE_RE.test(k) && fin(d.weights[k], 30, 300)) { out.weights[k] = d.weights[k]; n.weights++; } });
     if (isObj(d.diary)) Object.keys(d.diary).forEach(function(k){
@@ -2092,7 +2195,9 @@ var Menu = (function(){
     var t = mTargets(); if (!t) return;
     var b = num('mBudget'); if (b !== null && (b < 0 || b > 1000000)) return setMsg('mMsg', 'Geçerli bir bütçe gir.', 'err');
     state.budget = b && b > 0 ? b : null;
-    var res = Menu.plan({ target: t.target, protein: t.protein, budget: state.budget || 0, seed: (Date.now() % 100000) + 1, prices: state.prices });
+    var st0 = $('mStyle'); if (st0) state.style = st0.value === 'balanced' ? 'balanced' : 'rich';
+    var res = Menu.plan({ target: t.target, protein: t.protein, budget: state.budget || 0, seed: (Date.now() % 100000) + 1, prices: state.prices, excl: state.excl, style: state.style });
+    if (res.error) { save(); return setMsg('mMsg', 'Hariç tuttuğun ürünler yüzünden bazı öğünler için uygun tarif kalmadı. Hariç listesini kısalt.', 'err'); }
     state.menu = { start: todayStr(), days: res.days.map(function(d){ return d.map(function(z){ return { rid: z.rid, mult: z.mult }; }); }, ), over: !!res.over, minCost: res.minCost };
     state.shop = {}; mDay = 0; save(); setMsg('mMsg', '', ''); renderAll();
   }
@@ -2102,6 +2207,8 @@ var Menu = (function(){
     var t = mTargets();
     if (!t) { box.innerHTML = '<div class="card"><p class="empty">Menü için önce bilgilerini tamamla (Profil &gt; Düzenle).</p></div>'; return; }
     var html = '<div class="card"><h2>🍽️ Haftalık menü</h2><label for="mBudget">Haftalık yemek bütçen (TL)</label><div class="row"><input id="mBudget" type="number" inputmode="decimal" min="0" placeholder="Boş bırakırsan en iyi menü" value="' + (state.budget || '') + '"></div>' +
+      '<label for="mStyle">Menü tarzı</label><select id="mStyle"><option value="rich"' + (state.style === 'rich' ? ' selected' : '') + '>Zengin: bütçeni kullanır, daha nitelikli tarifler</option><option value="balanced"' + (state.style === 'balanced' ? ' selected' : '') + '>Dengeli: gereksiz harcama yapmaz</option></select>' +
+      '<div class="small" style="margin-top:8px">🚫 ' + (exclCount() ? exclCount() + ' ürün hariç tutuldu · kalan tarif: ' + Menu.pool(state.excl).length + ' / ' + Menu.RECIPES.length : 'Hariç tuttuğun ürün yok') + ' — <a href="#" id="goExcl">Düzenle</a></div>' +
       '<button id="mGen" class="wide" style="margin-top:10px">' + (state.menu ? '🔄 Yeni menü oluştur' : 'Menü oluştur') + '</button><div id="mMsg" class="msg"></div>' +
       '<div class="small">Hedefin: günde ' + r(t.target) + ' kcal · ' + r(t.protein) + ' g protein. Fiyatlar tahminidir; Fiyatlar sekmesinden kendi market fiyatlarına göre güncelleyebilirsin.</div></div>';
     if (state.menu && state.menu.days.length) {
@@ -2110,12 +2217,15 @@ var Menu = (function(){
       var n = days.length, over = state.budget && cost > state.budget + 0.5;
       html += '<div class="card"><h2>Hafta özeti</h2><div class="kvs">' + kv('Tahmini maliyet', tl(cost)) + kv('Günlük ortalama', tl(cost / n)) + kv('Ortalama kalori', r(sk / n) + ' kcal') + kv('Ortalama protein', r(sp / n) + ' g') + '</div>';
       if (state.budget) html += '<div class="bar' + (over ? ' over' : '') + '" style="margin-top:8px"><div style="width:' + Math.min(100, cost / state.budget * 100) + '%"></div></div><div class="small">Bütçe: ' + tl(state.budget) + '</div>';
+      var bad = menuHasExcluded(mn);
+      if (bad) html += '<div class="msg err">Bu menüde hariç tuttuğun ürünler var (' + esc(bad.join(', ')) + '). Yeni menü oluştur.</div>';
       if (over) html += '<div class="msg err">Bu bütçe, hedeflerin için yetmiyor. Bulunabilen en ucuz menü ≈ ' + tl(mn.minCost || cost) + '. Bütçeyi artır veya hedefini gözden geçir.</div>';
       else if (sp / n < t.protein * 0.85) html += '<div class="msg err">Bütçe düşük olduğu için protein hedefinin (' + r(t.protein) + ' g) altında kalıyor.</div>';
       html += '</div><div class="chips" id="mDays"></div><div id="mDayCard"></div>';
     }
     box.innerHTML = html;
     $('mGen').onclick = mGenerate;
+    $('goExcl').onclick = function(e){ e.preventDefault(); menuTab = 'excl'; renderAll(); };
     if (!state.menu || !state.menu.days.length) return;
     var cs = $('mDays'), nd = state.menu.days.length; if (mDay >= nd) mDay = 0;
     for (var i = 0; i < nd; i++) (function(i){
@@ -2146,7 +2256,7 @@ var Menu = (function(){
         else if (a === 'rec') { var k = mDay + '-' + s; openRec[k] = !openRec[k]; renderAll(); }
         else if (a === 'swap') {
           var skip = {}; state.menu.days[mDay].forEach(function(y){ skip[y.rid] = true; });
-          var alt = Menu.alternative(s, z.rid, t.target, t.protein, state.prices, skip);
+          var alt = Menu.alternative(s, z.rid, t.target, t.protein, state.prices, skip, state.excl);
           if (alt) mSetSlot(mDay, s, alt);
         } else if (a === 'log') {
           if (dt > todayStr()) return setMsg('mdMsg', 'Gelecek günlere kayıt eklenemez; o gün gelince ekleyebilirsin.', 'err');
@@ -2195,11 +2305,11 @@ var Menu = (function(){
   }
   var recQuery = '';
   function renderMenuRecipes(box){
-    box.innerHTML = '<div class="card"><h2>📖 Tarifler</h2><input id="rQ" type="search" placeholder="Tarif ara…" value="' + esc(recQuery) + '"><div id="rList"></div></div>';
+    box.innerHTML = '<div class="card"><h2>📖 Tarifler</h2><div class="small">' + Menu.pool(state.excl).length + ' tarif' + (exclCount() ? ' (hariç tuttukların gizlendi)' : '') + '</div><input id="rQ" type="search" placeholder="Tarif ara…" value="' + esc(recQuery) + '"><div id="rList"></div></div>';
     var draw = function(){
       var q = trNorm(recQuery), html = '', any = false;
       Menu.SLOTS.forEach(function(sl){
-        var its = Menu.RECIPES.filter(function(rc){ return rc.m[0] === sl.n && (!q || trNorm(rc.n).indexOf(q) >= 0); });
+        var its = Menu.RECIPES.filter(function(rc){ return rc.m[0] === sl.n && Menu.allowed(rc, state.excl) && (!q || trNorm(rc.n).indexOf(q) >= 0); });
         if (!its.length) return; any = true;
         html += '<div class="meal">' + sl.e + ' ' + sl.n + '</div>';
         its.forEach(function(rc){
@@ -2234,12 +2344,55 @@ var Menu = (function(){
     });
     $('prReset').onclick = function(){ state.prices = {}; save(); renderAll(); };
   }
+  function exclCount(){ return Object.keys(state.excl || {}).length; }
+  function menuHasExcluded(mn){
+    var found = {};
+    mn.days.forEach(function(d){ d.forEach(function(z){ var rc = Menu.BY[z.rid]; if (!rc) return; rc.ing.forEach(function(x){ if (state.excl[x[0]]) found[Menu.I[x[0]][0]] = 1; }); }); });
+    var l = Object.keys(found); return l.length ? l : null;
+  }
+  var exQuery = '';
+  function renderMenuExcl(box){
+    var html = '<div class="card"><h2>🚫 Hariç tutulacaklar</h2><div class="small">Sevmediğin veya alerjin olan ürünleri işaretle. Bu ürünleri içeren tarifler menüden, tarif listesinden ve önerilerden çıkarılır. Her kişinin listesi ayrıdır.</div>' +
+      '<div class="meal">Hızlı seçim</div><div class="gchips" id="exGroups"></div>' +
+      '<div class="small" id="exInfo" style="margin-top:8px"></div><input id="exQ" type="search" placeholder="Ürün ara…" value="' + esc(exQuery) + '" style="margin-top:8px"><div id="exList"></div>' +
+      '<button id="exClear" class="ghost wide" style="margin-top:12px">Tüm işaretleri kaldır</button></div>';
+    box.innerHTML = html;
+    var drawInfo = function(){
+      var c = Menu.slotCounts(state.excl), p = Menu.pool(state.excl).length;
+      $('exInfo').innerHTML = exclCount() + ' ürün hariç · kalan tarif: <b>' + p + ' / ' + Menu.RECIPES.length + '</b>' + (c.some(function(n){ return n < 3; }) ? '<div class="msg err">Bu öğünlerde çok az tarif kaldı; menü çeşitliliği azalır veya oluşturulamaz.</div>' : '');
+      Array.prototype.forEach.call($('exGroups').querySelectorAll('[data-g]'), function(b){ var g = Menu.GROUPS[Number(b.getAttribute('data-g'))][1]; b.className = 'gchip' + (g.every(function(k){ return state.excl[k]; }) ? ' on' : ''); });
+    };
+    $('exGroups').innerHTML = Menu.GROUPS.map(function(g, i){ return '<button class="gchip" data-g="' + i + '">' + esc(g[0]) + '</button>'; }).join('');
+    Array.prototype.forEach.call($('exGroups').querySelectorAll('[data-g]'), function(b){
+      b.onclick = function(){
+        var keys = Menu.GROUPS[Number(b.getAttribute('data-g'))][1], all = keys.every(function(k){ return state.excl[k]; });
+        keys.forEach(function(k){ if (all) delete state.excl[k]; else state.excl[k] = true; });
+        save(); drawList(); drawInfo();
+      };
+    });
+    var drawList = function(){
+      var q = trNorm(exQuery), h = '';
+      Menu.CATS.forEach(function(cat){
+        var keys = Object.keys(Menu.I).filter(function(k){ return Menu.I[k][6] === cat && (!q || trNorm(Menu.I[k][0]).indexOf(q) >= 0); });
+        if (!keys.length) return;
+        h += '<div class="meal">' + esc(cat) + '</div>';
+        keys.forEach(function(k){ h += '<label class="shop' + (state.excl[k] ? ' got' : '') + '" style="opacity:1"><input type="checkbox" data-x="' + k + '"' + (state.excl[k] ? ' checked' : '') + '><span class="grow">' + esc(Menu.I[k][0]) + '</span></label>'; });
+      });
+      $('exList').innerHTML = h || '<p class="empty">Ürün bulunamadı.</p>';
+      Array.prototype.forEach.call($('exList').querySelectorAll('input[data-x]'), function(c){
+        c.onchange = function(){ var k = c.getAttribute('data-x'); if (c.checked) state.excl[k] = true; else delete state.excl[k]; save(); c.parentNode.className = 'shop' + (c.checked ? ' got' : ''); drawInfo(); };
+      });
+    };
+    $('exQ').oninput = function(){ exQuery = this.value; drawList(); };
+    $('exClear').onclick = function(){ state.excl = {}; save(); renderAll(); };
+    drawList(); drawInfo();
+  }
   function renderMenu(){
-    var tabs = [['plan', 'Menü'], ['shop', 'Alışveriş'], ['rec', 'Tarifler'], ['price', 'Fiyatlar']];
+    var tabs = [['plan', 'Menü'], ['shop', 'Alışveriş'], ['rec', 'Tarifler'], ['excl', '🚫 Hariç'], ['price', 'Fiyatlar']];
     $('mSeg').innerHTML = tabs.map(function(t){ return '<button class="' + (menuTab === t[0] ? 'on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     Array.prototype.forEach.call($('mSeg').querySelectorAll('[data-t]'), function(b){ b.onclick = function(){ menuTab = b.getAttribute('data-t'); renderAll(); }; });
     var box = $('mBody');
-    if (menuTab === 'plan') renderMenuPlan(box); else if (menuTab === 'shop') renderMenuShop(box); else if (menuTab === 'rec') renderMenuRecipes(box); else renderMenuPrices(box);
+    if (menuTab === 'plan') renderMenuPlan(box); else if (menuTab === 'shop') renderMenuShop(box); else if (menuTab === 'rec') renderMenuRecipes(box); else if (menuTab === 'excl') renderMenuExcl(box); else renderMenuPrices(box);
   }
   function renderHomeMenu(){
     var box = $('homeMenu');
