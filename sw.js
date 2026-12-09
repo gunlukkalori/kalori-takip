@@ -1,7 +1,7 @@
 /* Kalori Takip servis çalışanı: uygulama kabuğunu önbelleğe alır, çevrimdışı açılmayı sağlar.
    Dosyaları güncellediğinde aşağıdaki sürüm adını değiştir (v1 -> v2), eski önbellek silinir. */
-var CACHE = 'kalori-takip-v3';
-var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/man.jpg', 'icons/woman.jpg'];
+var CACHE = 'kalori-takip-v4';
+var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(SHELL); }).then(function(){ return self.skipWaiting(); }));
